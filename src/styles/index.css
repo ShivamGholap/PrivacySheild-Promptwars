@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Canvas & Surfaces */
+    --color-canvas: #000000;
+    --color-surface-glass: rgba(255, 255, 255, 0.03);
+    --color-surface-glass-hover: rgba(255, 255, 255, 0.055);
+    --color-surface-pill: rgba(255, 255, 255, 0.06);
+    --color-border-subtle: rgba(255, 255, 255, 0.06);
+    --color-border-prominent: rgba(255, 255, 255, 0.14);
+    --color-border-glow: rgba(255, 106, 43, 0.45);
+
+    /* Brand & Signature Glow Palette */
+    --glow-orange: #FF6A2B;
+    --glow-peach: #FFB38A;
+    --glow-indigo: #5B6CFF;
+    --glow-violet: #8B7CFF;
+    --color-status-local: #4ADE80;
+
+    /* Typography Colors */
+    --color-text-primary: #F5F5F4;
+    --color-text-secondary: #A3A3AD;
+    --color-text-muted: #8A8A94;
+    --color-decorative: #71717A;
+
+    /* Entity Distinct Hues (Non-Brand Palette) */
+    --entity-email: #5BA8F5;
+    --entity-email-bg: rgba(91, 168, 245, 0.12);
+    --entity-email-border: rgba(91, 168, 245, 0.35);
+
+    --entity-phone: #4ADE80;
+    --entity-phone-bg: rgba(74, 222, 128, 0.12);
+    --entity-phone-border: rgba(74, 222, 128, 0.35);
+
+    --entity-ip: #A78BFA;
+    --entity-ip-bg: rgba(167, 139, 250, 0.12);
+    --entity-ip-border: rgba(167, 139, 250, 0.35);
+
+    --entity-pan: #F472B6;
+    --entity-pan-bg: rgba(244, 114, 182, 0.12);
+    --entity-pan-border: rgba(244, 114, 182, 0.35);
+
+    --entity-aadhaar: #2DD4BF;
+    --entity-aadhaar-bg: rgba(45, 212, 191, 0.12);
+    --entity-aadhaar-border: rgba(45, 212, 191, 0.35);
+
+    --entity-card: #F87171;
+    --entity-card-bg: rgba(248, 113, 113, 0.12);
+    --entity-card-border: rgba(248, 113, 113, 0.35);
+
+    /* Radii */
+    --radius-panel: 24px;
+    --radius-pill: 9999px;
+
+    /* Legacy aliases preserved for backward compatibility */
+    --ps-canvas: var(--color-canvas);
+    --ps-surface-glass: var(--color-surface-glass);
+    --ps-surface-card: var(--color-surface-glass);
+    --ps-surface-elevated: rgba(255, 255, 255, 0.08);
+    --ps-border-subtle: var(--color-border-subtle);
+    --ps-border-prominent: var(--color-border-prominent);
+    --ps-border-glow: var(--color-border-glow);
+    --ps-text-primary: var(--color-text-primary);
+    --ps-text-secondary: var(--color-text-secondary);
+    --ps-text-muted: var(--color-text-muted);
+    --ps-accent-primary: var(--glow-orange);
+    --ps-accent-hover: var(--glow-peach);
+    --ps-status-local: var(--color-status-local);
+  }
+
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+}
+
+/* Signature Iridescent CSS Glow Atmosphere */
+.cyber-glow-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cyber-glow-bg--dimmed {
+  opacity: 0.35;
+}
+
+.cyber-glow-orb-primary {
+  position: absolute;
+  top: -18%;
+  right: -8%;
+  width: 68vw;
+  max-width: 960px;
+  height: 68vw;
+  max-height: 960px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 35% 40%, rgba(255, 106, 43, 0.55) 0%, rgba(255, 179, 138, 0.25) 28%, transparent 62%),
+    radial-gradient(circle at 70% 60%, rgba(91, 108, 255, 0.45) 0%, rgba(139, 124, 255, 0.25) 35%, transparent 68%),
+    conic-gradient(from 140deg at 50% 50%, rgba(255, 106, 43, 0.3), rgba(255, 179, 138, 0.15), rgba(91, 108, 255, 0.35), rgba(139, 124, 255, 0.25), rgba(255, 106, 43, 0.3));
+  filter: blur(88px);
+  animation: cyber-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cyber-glow-orb-secondary {
+  position: absolute;
+  bottom: -22%;
+  left: -10%;
+  width: 52vw;
+  max-width: 720px;
+  height: 52vw;
+  max-height: 720px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 45% 45%, rgba(91, 108, 255, 0.35) 0%, rgba(139, 124, 255, 0.18) 38%, transparent 70%),
+    radial-gradient(circle at 65% 60%, rgba(255, 106, 43, 0.22) 0%, transparent 58%);
+  filter: blur(96px);
+  animation: cyber-drift-reverse 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes cyber-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) scale(1.06) rotate(8deg);
+  }
+}
+
+@keyframes cyber-drift-reverse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, -3%, 0) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyber-glow-orb-primary,
+  .cyber-glow-orb-secondary {
+    animation: none;
+  }
+  .cyber-glow-bg {
+    transition: none;
+  }
+}
+
+/* Surfaces & Glassmorphism */
+.glass-panel {
+  background-color: var(--color-surface-glass);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-panel-tint-indigo {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(91, 108, 255, 0.09) 0%, transparent 55%),
+    var(--color-surface-glass);
+}
+
+.glass-panel-tint-orange {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 106, 43, 0.08) 0%, transparent 55%),
+    var(--color-surface-glass);
+}
+
+.ps-glass-panel {
+  background-color: var(--color-surface-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+}
+
+/* Floating Pill Navigation */
+.pill-nav {
+  background-color: var(--color-surface-pill);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.pill-nav-tab {
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.pill-nav-tab:hover {
+  color: var(--color-text-primary);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.pill-nav-tab-active {
+  background-color: rgba(255, 255, 255, 0.11);
+  color: var(--color-text-primary);
+}
+
+/* Pill Buttons */
+.btn-pill-primary {
+  border-radius: var(--radius-pill);
+  background-image: linear-gradient(135deg, var(--glow-orange) 0%, var(--glow-peach) 100%);
+  color: #09090b;
+  font-weight: 500;
+  box-shadow: 0 0 28px rgba(255, 106, 43, 0.28);
+  transition: filter 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.btn-pill-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 0 36px rgba(255, 106, 43, 0.42);
+}
+
+.btn-pill-secondary {
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  border: 1px solid var(--color-border-glow);
+  color: var(--color-text-primary);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-pill-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 106, 43, 0.1);
+  border-color: var(--glow-orange);
+}
+
+.btn-pill-ghost {
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-pill-ghost:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--color-border-prominent);
+  color: var(--color-text-primary);
+}
+
+/* Decorative 1px stat leader line */
+.stat-leader-line {
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-decorative);
+  opacity: 0.45;
+}
+
+/* Display typography */
+.display-headline {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+.stat-value-light {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+/* Entity Token Utility Classes (referencing CSS variables only) */
+.entity-bg-email { background-color: var(--entity-email-bg); }
+.entity-text-email { color: var(--entity-email); }
+.entity-border-email { border-bottom: 2px solid var(--entity-email); }
+.entity-chip-email {
+  background-color: var(--entity-email-bg);
+  border-color: var(--entity-email-border);
+  color: var(--entity-email);
+}
+.entity-bar-email { background-color: var(--entity-email); }
+
+.entity-bg-phone { background-color: var(--entity-phone-bg); }
+.entity-text-phone { color: var(--entity-phone); }
+.entity-border-phone { border-bottom: 2px solid var(--entity-phone); }
+.entity-chip-phone {
+  background-color: var(--entity-phone-bg);
+  border-color: var(--entity-phone-border);
+  color: var(--entity-phone);
+}
+.entity-bar-phone { background-color: var(--entity-phone); }
+
+.entity-bg-ip { background-color: var(--entity-ip-bg); }
+.entity-text-ip { color: var(--entity-ip); }
+.entity-border-ip { border-bottom: 2px solid var(--entity-ip); }
+.entity-chip-ip {
+  background-color: var(--entity-ip-bg);
+  border-color: var(--entity-ip-border);
+  color: var(--entity-ip);
+}
+.entity-bar-ip { background-color: var(--entity-ip); }
+
+.entity-bg-pan { background-color: var(--entity-pan-bg); }
+.entity-text-pan { color: var(--entity-pan); }
+.entity-border-pan { border-bottom: 2px solid var(--entity-pan); }
+.entity-chip-pan {
+  background-color: var(--entity-pan-bg);
+  border-color: var(--entity-pan-border);
+  color: var(--entity-pan);
+}
+.entity-bar-pan { background-color: var(--entity-pan); }
+
+.entity-bg-aadhaar { background-color: var(--entity-aadhaar-bg); }
+.entity-text-aadhaar { color: var(--entity-aadhaar); }
+.entity-border-aadhaar { border-bottom: 2px solid var(--entity-aadhaar); }
+.entity-chip-aadhaar {
+  background-color: var(--entity-aadhaar-bg);
+  border-color: var(--entity-aadhaar-border);
+  color: var(--entity-aadhaar);
+}
+.entity-bar-aadhaar { background-color: var(--entity-aadhaar); }
+
+.entity-bg-card { background-color: var(--entity-card-bg); }
+.entity-text-card { color: var(--entity-card); }
+.entity-border-card { border-bottom: 2px solid var(--entity-card); }
+.entity-chip-card {
+  background-color: var(--entity-card-bg);
+  border-color: var(--entity-card-border);
+  color: var(--entity-card);
+}
+.entity-bar-card { background-color: var(--entity-card); }
