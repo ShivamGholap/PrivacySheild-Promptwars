@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, Table2, AlignLeft } from 'lucide-react';
+import { ArrowDown, ArrowUp, Table2, AlignLeft, ShieldCheck } from 'lucide-react';
 import { useSanitizer } from '@/state/SanitizerContext';
 import { HighlightedText, type HighlightSpan } from './HighlightedText';
 import { CsvTableView } from './CsvTableView';
@@ -48,11 +48,14 @@ export function DiffView() {
 
   if (!document || !redaction) {
     return (
-      <div className="glass-panel p-10 text-center">
-        <p className="text-sm font-medium text-[var(--color-text-primary)]">
+      <div className="glass-panel glass-panel-tint-indigo flex flex-col items-center justify-center px-6 py-14 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04] shadow-[0_0_24px_rgba(91,108,255,0.18)]">
+          <ShieldCheck className="h-5 w-5 text-[var(--glow-indigo)]" aria-hidden="true" />
+        </div>
+        <p className="mt-4 text-sm font-semibold tracking-tight text-[var(--color-text-primary)]">
           Side-by-Side Diff Workspace
         </p>
-        <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+        <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--color-text-muted)]">
           Paste text, upload a .txt/.csv file, or click &ldquo;Load Sample&rdquo;
           above to inspect original vs. sanitized output.
         </p>
@@ -100,9 +103,9 @@ export function DiffView() {
       className="glass-panel glass-panel-tint-indigo overflow-hidden"
     >
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] bg-white/[0.02] px-4 py-2.5">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-secondary)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] bg-white/[0.025] px-5 py-3">
+        <div className="flex items-center gap-2.5">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
             Side-by-Side Diff
           </span>
           {document.kind === 'csv' && (
@@ -123,9 +126,9 @@ export function DiffView() {
             <button
               type="button"
               onClick={() => setMobileTab('original')}
-              className={`rounded-full px-3 py-1 ${
+              className={`rounded-full px-3 py-1 transition-colors ${
                 mobileTab === 'original'
-                  ? 'bg-white/10 text-[var(--color-text-primary)]'
+                  ? 'bg-white/12 text-[var(--color-text-primary)]'
                   : 'text-[var(--color-text-secondary)]'
               }`}
             >
@@ -134,9 +137,9 @@ export function DiffView() {
             <button
               type="button"
               onClick={() => setMobileTab('sanitized')}
-              className={`rounded-full px-3 py-1 ${
+              className={`rounded-full px-3 py-1 transition-colors ${
                 mobileTab === 'sanitized'
-                  ? 'bg-white/10 text-[var(--color-text-primary)]'
+                  ? 'bg-white/12 text-[var(--color-text-primary)]'
                   : 'text-[var(--color-text-secondary)]'
               }`}
             >
@@ -145,17 +148,17 @@ export function DiffView() {
           </div>
 
           {entityIds.length > 0 && (
-            <div className="flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)]">
+            <div className="flex items-center gap-1 rounded-full border border-white/[0.08] bg-black/30 p-0.5 text-xs text-[var(--color-text-secondary)]">
               <button
                 type="button"
                 onClick={() => jump(-1)}
                 aria-label="Previous detection (K)"
                 title="Previous detection (K)"
-                className="rounded-full border border-white/[0.08] bg-white/[0.04] p-1.5 hover:bg-white/10 hover:text-[var(--color-text-primary)]"
+                className="rounded-full p-1 transition-colors hover:bg-white/10 hover:text-[var(--color-text-primary)]"
               >
                 <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-              <span className="font-mono text-[11px]">
+              <span className="px-1.5 font-mono text-[11px] text-[var(--color-text-primary)]">
                 {activeJumpIdx >= 0 ? activeJumpIdx + 1 : 0}/{entityIds.length}
               </span>
               <button
@@ -163,7 +166,7 @@ export function DiffView() {
                 onClick={() => jump(1)}
                 aria-label="Next detection (J)"
                 title="Next detection (J)"
-                className="rounded-full border border-white/[0.08] bg-white/[0.04] p-1.5 hover:bg-white/10 hover:text-[var(--color-text-primary)]"
+                className="rounded-full p-1 transition-colors hover:bg-white/10 hover:text-[var(--color-text-primary)]"
               >
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -173,15 +176,19 @@ export function DiffView() {
       </div>
 
       {/* Column Headers (Desktop) */}
-      <div className="hidden grid-cols-2 border-b border-white/[0.06] bg-white/[0.015] text-[11px] font-medium uppercase tracking-wider sm:grid">
-        <div className="border-r border-white/[0.06] px-4 py-2 text-[var(--color-text-secondary)]">
-          Original Source
+      <div className="hidden grid-cols-2 border-b border-white/[0.07] bg-white/[0.02] text-[11px] font-semibold uppercase tracking-wider sm:grid">
+        <div className="flex items-center gap-2 border-r border-white/[0.07] px-4 py-2.5 text-[var(--color-text-secondary)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--glow-orange)]" aria-hidden="true" />
+          <span>Original Source</span>
         </div>
-        <div className="px-4 py-2 text-[var(--color-status-local)]">Sanitized Output</div>
+        <div className="flex items-center gap-2 bg-[#4ADE80]/[0.03] px-4 py-2.5 text-[var(--color-status-local)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-status-local)]" aria-hidden="true" />
+          <span>Sanitized Output</span>
+        </div>
       </div>
 
       {/* Row-Aligned Grid */}
-      <div className="max-h-[460px] divide-y divide-white/[0.04] overflow-y-auto font-mono text-xs">
+      <div className="max-h-[460px] divide-y divide-white/[0.05] overflow-y-auto font-mono text-xs">
         {document.segments.map((seg, idx) => {
           const redRow = redaction.rows[idx];
           const origSpans = entitiesBySeg.get(seg.id) ?? [];
@@ -191,22 +198,22 @@ export function DiffView() {
           return (
             <div
               key={seg.id}
-              className={`grid grid-cols-1 sm:grid-cols-2 ${
-                changed ? 'bg-white/[0.02]' : ''
+              className={`grid grid-cols-1 transition-colors sm:grid-cols-2 ${
+                changed ? 'bg-[#FF6A2B]/[0.025]' : ''
               }`}
             >
               {/* Original Cell */}
               <div
                 role="region"
                 aria-label="Original text"
-                className={`flex gap-3 border-white/[0.06] bg-black/40 px-3 py-2 sm:border-r ${
+                className={`flex gap-3 border-white/[0.07] bg-black/25 px-3 py-2.5 sm:border-r ${
                   mobileTab === 'sanitized' ? 'hidden sm:flex' : 'flex'
                 }`}
               >
-                <span className="w-8 shrink-0 select-none text-right text-[var(--color-text-muted)]">
+                <span className="w-8 shrink-0 select-none border-r border-white/[0.05] pr-2 text-right text-[var(--color-text-muted)]">
                   {seg.row + 1}
                 </span>
-                <div className="min-w-0 flex-1 break-words text-[var(--color-text-primary)]">
+                <div className="min-w-0 flex-1 break-words leading-relaxed text-[var(--color-text-primary)]">
                   <HighlightedText
                     text={seg.text}
                     spans={origSpans}
@@ -222,14 +229,14 @@ export function DiffView() {
               <div
                 role="region"
                 aria-label="Sanitized text"
-                className={`flex gap-3 bg-black/60 px-3 py-2 ${
+                className={`flex gap-3 bg-black/45 px-3 py-2.5 ${
                   mobileTab === 'original' ? 'hidden sm:flex' : 'flex'
                 }`}
               >
-                <span className="w-8 shrink-0 select-none text-right text-[var(--color-text-muted)]">
+                <span className="w-8 shrink-0 select-none border-r border-white/[0.05] pr-2 text-right text-[var(--color-text-muted)]">
                   {seg.row + 1}
                 </span>
-                <div className="min-w-0 flex-1 break-words text-[var(--color-text-primary)]">
+                <div className="min-w-0 flex-1 break-words leading-relaxed text-[var(--color-text-primary)]">
                   <HighlightedText
                     text={redRow?.text ?? seg.text}
                     spans={sanSpans}

@@ -103,18 +103,18 @@ export function InputPanel() {
               <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             {sampleMenuOpen && (
-              <div className="glass-panel absolute right-0 z-20 mt-2 w-44 rounded-2xl p-1.5 shadow-2xl">
+              <div className="ps-glass-panel absolute right-0 z-20 mt-2 w-44 rounded-2xl p-1.5 shadow-2xl">
                 <button
                   type="button"
                   onClick={() => handleLoadSample('text')}
-                  className="w-full rounded-xl px-3 py-2 text-left text-xs text-[var(--color-text-primary)] hover:bg-white/10"
+                  className="w-full rounded-xl px-3 py-2 text-left text-xs text-[var(--color-text-primary)] transition-colors hover:bg-white/10"
                 >
                   Text Sample (.txt)
                 </button>
                 <button
                   type="button"
                   onClick={() => handleLoadSample('csv')}
-                  className="w-full rounded-xl px-3 py-2 text-left text-xs text-[var(--color-text-primary)] hover:bg-white/10"
+                  className="w-full rounded-xl px-3 py-2 text-left text-xs text-[var(--color-text-primary)] transition-colors hover:bg-white/10"
                 >
                   CSV Sample (.csv)
                 </button>
@@ -126,7 +126,7 @@ export function InputPanel() {
             type="button"
             disabled={!input.text}
             onClick={() => dispatch({ type: 'CLEAR_ALL' })}
-            className="btn-pill-ghost inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-300 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-pill-ghost inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-300 hover:border-rose-400/30 hover:bg-rose-500/10 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Clear all</span>
@@ -134,10 +134,10 @@ export function InputPanel() {
         </div>
       </div>
 
-      <div className="mt-3">
+      <div className="mt-3.5">
         {activeTab === 'paste' ? (
           input.isVirtualPreview ? (
-            <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-black/35 p-4">
               <div className="flex items-center justify-between text-xs text-[var(--glow-peach)]">
                 <span>
                   Virtual read-only preview active ({formatBytes(input.sizeBytes)}{' '}
@@ -160,7 +160,7 @@ export function InputPanel() {
               rows={hasData ? 3 : 5}
               aria-label="Raw text input for sanitization"
               placeholder="Paste raw text, server logs, or support tickets here, or click 'Load Sample'..."
-              className="w-full resize-y rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:border-white/20 focus:outline-none focus:ring-1 focus:ring-white/20"
+              className="w-full resize-y rounded-2xl border border-white/[0.08] bg-black/35 p-4 font-mono text-xs leading-relaxed text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] shadow-[inset_0_2px_10px_rgba(0,0,0,0.45)] transition-colors focus:border-[var(--color-border-glow)] focus:outline-none focus:ring-2 focus:ring-[#FF6A2B]/20"
             />
           )
         ) : (

@@ -57,8 +57,8 @@ export function ControlsBar() {
                   onClick={() => dispatch({ type: 'SET_MODE', payload: m.id })}
                   className={`rounded-full px-4 py-1 text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-white/30 ${
                     active
-                      ? 'border border-[var(--color-border-glow)] bg-white/[0.08] text-[var(--color-text-primary)]'
-                      : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+                      ? 'border border-[var(--color-border-glow)] bg-gradient-to-b from-white/[0.12] to-white/[0.05] text-[var(--color-text-primary)] shadow-[0_0_16px_rgba(255,106,43,0.18)]'
+                      : 'border border-transparent text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                   }`}
                 >
                   {m.label}
@@ -70,7 +70,7 @@ export function ControlsBar() {
 
         {/* Full Mask Label Option */}
         {options.mode === 'FULL' && (
-          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--color-text-secondary)]">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/[0.07] bg-white/[0.025] px-3 py-1 text-xs text-[var(--color-text-secondary)] transition-colors hover:border-white/[0.15] hover:text-[var(--color-text-primary)]">
             <input
               type="checkbox"
               checked={options.labelledFullMask}
@@ -80,7 +80,7 @@ export function ControlsBar() {
                   payload: { labelledFullMask: e.target.checked },
                 })
               }
-              className="h-4 w-4 rounded border-white/20 bg-black accent-orange-500"
+              className="h-3.5 w-3.5 rounded border-white/25 bg-black accent-[#FF6A2B]"
             />
             <span>Include entity type in [REDACTED:TYPE]</span>
           </label>
@@ -106,17 +106,17 @@ export function ControlsBar() {
               onClick={() =>
                 dispatch({ type: 'TOGGLE_ENTITY_TYPE', payload: type })
               }
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all focus:outline-none focus:ring-2 focus:ring-white/30 ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all hover:-translate-y-px focus:outline-none focus:ring-2 focus:ring-white/30 ${
                 enabled
-                  ? meta.chipActiveClass
-                  : 'border-white/[0.06] bg-white/[0.02] text-[var(--color-text-muted)] opacity-65 hover:opacity-100'
+                  ? `${meta.chipActiveClass} shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]`
+                  : 'border-white/[0.06] bg-white/[0.02] text-[var(--color-text-muted)] opacity-60 hover:opacity-100'
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{meta.shortLabel}</span>
               <span
-                className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
-                  hasDocument ? 'bg-black/40' : 'bg-black/25'
+                className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset ring-white/10 ${
+                  hasDocument ? 'bg-black/45' : 'bg-black/25'
                 }`}
               >
                 {count}

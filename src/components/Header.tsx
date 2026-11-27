@@ -35,10 +35,10 @@ export function Header({
       <div className="flex items-center justify-between gap-3">
         {/* Brand Pill */}
         <div className="pill-nav flex items-center gap-2.5 px-3.5 py-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.08] ring-1 ring-white/15">
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#FF6A2B]/25 via-white/[0.06] to-[#5B6CFF]/25 ring-1 ring-white/20 shadow-[0_0_16px_rgba(255,106,43,0.22)]">
             <Shield className="h-3.5 w-3.5 text-[var(--glow-orange)]" aria-hidden="true" />
           </div>
-          <span className="text-sm font-medium tracking-tight text-[var(--color-text-primary)]">
+          <span className="text-sm font-semibold tracking-tight text-[var(--color-text-primary)]">
             PrivacyShield
           </span>
         </div>
@@ -62,7 +62,7 @@ export function Header({
               >
                 <span>{item.label}</span>
                 {item.id === 'analytics' && detectionCount > 0 && (
-                  <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-[var(--glow-peach)]">
+                  <span className="rounded-full border border-[#FF6A2B]/30 bg-[#FF6A2B]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--glow-peach)]">
                     {detectionCount}
                   </span>
                 )}

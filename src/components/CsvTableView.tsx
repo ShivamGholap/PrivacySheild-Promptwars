@@ -93,35 +93,36 @@ export function CsvTableView() {
         </div>
       </div>
 
-      <div className="grid divide-y divide-white/[0.06] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+      <div className="grid divide-y divide-white/[0.07] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
         {/* Original CSV Table */}
         <div
-          className={`overflow-x-auto bg-black/40 ${
+          className={`overflow-x-auto bg-black/25 ${
             mobileSide === 'sanitized' ? 'hidden sm:block' : 'block'
           }`}
         >
-          <div className="border-b border-white/[0.06] px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-secondary)]">
-            Original CSV
+          <div className="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.02] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--glow-orange)]" aria-hidden="true" />
+            <span>Original CSV</span>
           </div>
           <table className="w-full border-collapse text-left font-mono text-xs">
             {headerRow && (
-              <thead className="sticky top-0 bg-white/[0.02] text-[var(--color-text-secondary)]">
+              <thead className="sticky top-0 bg-[#0B0B10]/90 text-[var(--color-text-secondary)] backdrop-blur-md">
                 <tr>
-                  <th className="border-b border-white/[0.06] px-3 py-2 text-[var(--color-text-muted)]">#</th>
+                  <th className="border-b border-white/[0.07] px-3 py-2.5 text-[var(--color-text-muted)]">#</th>
                   {headerRow.origCells.map((c) => (
-                    <th key={c.segId} className="border-b border-white/[0.06] px-3 py-2">
+                    <th key={c.segId} className="border-b border-white/[0.07] px-3 py-2.5">
                       {c.text}
                     </th>
                   ))}
                 </tr>
               </thead>
             )}
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-white/[0.05]">
               {bodyRows.map((r) => (
-                <tr key={r.rowIndex} className="hover:bg-white/[0.02]">
-                  <td className="px-3 py-2 text-[var(--color-text-muted)]">{r.rowIndex + 1}</td>
+                <tr key={r.rowIndex} className="transition-colors hover:bg-white/[0.03]">
+                  <td className="px-3 py-2.5 text-[var(--color-text-muted)]">{r.rowIndex + 1}</td>
                   {r.origCells.map((c) => (
-                    <td key={c.segId} className="whitespace-nowrap px-3 py-2 text-[var(--color-text-primary)]">
+                    <td key={c.segId} className="whitespace-nowrap px-3 py-2.5 text-[var(--color-text-primary)]">
                       <HighlightedText
                         text={c.text}
                         spans={c.spans}
@@ -140,35 +141,36 @@ export function CsvTableView() {
 
         {/* Sanitized CSV Table */}
         <div
-          className={`overflow-x-auto bg-black/60 ${
+          className={`overflow-x-auto bg-black/45 ${
             mobileSide === 'original' ? 'hidden sm:block' : 'block'
           }`}
         >
-          <div className="border-b border-white/[0.06] px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-[var(--color-status-local)]">
-            Sanitized CSV
+          <div className="flex items-center gap-2 border-b border-white/[0.07] bg-[#4ADE80]/[0.03] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-status-local)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-status-local)]" aria-hidden="true" />
+            <span>Sanitized CSV</span>
           </div>
           <table className="w-full border-collapse text-left font-mono text-xs">
             {headerRow && (
-              <thead className="sticky top-0 bg-white/[0.02] text-[var(--color-text-secondary)]">
+              <thead className="sticky top-0 bg-[#0B0B10]/90 text-[var(--color-text-secondary)] backdrop-blur-md">
                 <tr>
-                  <th className="border-b border-white/[0.06] px-3 py-2 text-[var(--color-text-muted)]">#</th>
+                  <th className="border-b border-white/[0.07] px-3 py-2.5 text-[var(--color-text-muted)]">#</th>
                   {headerRow.sanCells.map((c) => (
-                    <th key={c.segId} className="border-b border-white/[0.06] px-3 py-2">
+                    <th key={c.segId} className="border-b border-white/[0.07] px-3 py-2.5">
                       {c.text}
                     </th>
                   ))}
                 </tr>
               </thead>
             )}
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-white/[0.05]">
               {bodyRows.map((r) => (
-                <tr key={r.rowIndex} className="hover:bg-white/[0.02]">
-                  <td className="px-3 py-2 text-[var(--color-text-muted)]">{r.rowIndex + 1}</td>
+                <tr key={r.rowIndex} className="transition-colors hover:bg-white/[0.03]">
+                  <td className="px-3 py-2.5 text-[var(--color-text-muted)]">{r.rowIndex + 1}</td>
                   {r.sanCells.map((c) => (
                     <td
                       key={c.segId}
-                      className={`whitespace-nowrap px-3 py-2 text-[var(--color-text-primary)] ${
-                        c.changed ? 'bg-white/[0.03]' : ''
+                      className={`whitespace-nowrap px-3 py-2.5 text-[var(--color-text-primary)] ${
+                        c.changed ? 'bg-[#4ADE80]/[0.04]' : ''
                       }`}
                     >
                       <HighlightedText

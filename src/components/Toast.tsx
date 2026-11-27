@@ -12,19 +12,19 @@ const TONE_STYLES: Record<
   { border: string; icon: typeof Info; iconColor: string }
 > = {
   info: {
-    border: 'border-white/15',
+    border: 'border-[#5B6CFF]/40',
     icon: Info,
-    iconColor: 'text-cyan-400',
+    iconColor: 'text-[var(--glow-indigo)]',
   },
   success: {
-    border: 'border-emerald-500/40',
+    border: 'border-[#4ADE80]/40',
     icon: CheckCircle2,
-    iconColor: 'text-emerald-400',
+    iconColor: 'text-[var(--color-status-local)]',
   },
   warning: {
-    border: 'border-amber-500/40',
+    border: 'border-[#FF6A2B]/40',
     icon: AlertTriangle,
-    iconColor: 'text-amber-400',
+    iconColor: 'text-[var(--glow-orange)]',
   },
   error: {
     border: 'border-rose-500/40',
@@ -49,15 +49,15 @@ export function Toast({ toast, onDismiss }: ToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className={`ps-glass-panel fixed bottom-20 right-4 z-50 flex max-w-sm items-center gap-3 rounded-xl border px-4 py-3 text-sm text-[#F8FAFC] shadow-2xl sm:bottom-6 ${style.border}`}
+      className={`ps-glass-panel fixed bottom-20 right-4 z-50 flex max-w-sm items-center gap-3 rounded-2xl border px-4 py-3 text-sm text-[var(--color-text-primary)] shadow-2xl sm:bottom-6 ${style.border}`}
     >
       <Icon className={`h-4 w-4 shrink-0 ${style.iconColor}`} aria-hidden="true" />
-      <span className="flex-1">{toast.text}</span>
+      <span className="flex-1 text-xs leading-relaxed sm:text-sm">{toast.text}</span>
       <button
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss notification"
-        className="rounded-lg p-1 text-[#94A3B8] hover:bg-white/10 hover:text-[#F8FAFC]"
+        className="rounded-full p-1 text-[var(--color-text-secondary)] transition-colors hover:bg-white/10 hover:text-[var(--color-text-primary)]"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" />
       </button>

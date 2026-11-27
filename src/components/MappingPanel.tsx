@@ -59,8 +59,8 @@ export function MappingPanel() {
       </button>
 
       {expanded && (
-        <div className="border-t border-white/[0.06] p-5">
-          <div className="mb-4 flex items-center gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-2.5 text-xs text-[var(--glow-peach)]">
+        <div className="border-t border-white/[0.07] p-5">
+          <div className="mb-4 flex items-center gap-2.5 rounded-2xl border border-[#FF6A2B]/25 bg-[#FF6A2B]/[0.07] px-4 py-2.5 text-xs text-[var(--glow-peach)]">
             <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--glow-orange)]" aria-hidden="true" />
             <span>
               This table links placeholders back to real values in browser memory
@@ -74,40 +74,42 @@ export function MappingPanel() {
               No pseudonymized entities in the current document.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-white/[0.06]">
+            <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-black/25">
               <table className="w-full border-collapse text-left font-mono text-xs">
-                <thead className="bg-white/[0.02] text-[var(--color-text-secondary)]">
+                <thead className="bg-white/[0.03] text-[var(--color-text-secondary)]">
                   <tr>
-                    <th className="border-b border-white/[0.06] px-4 py-2.5">Token</th>
-                    <th className="border-b border-white/[0.06] px-4 py-2.5">Type</th>
-                    <th className="border-b border-white/[0.06] px-4 py-2.5">
+                    <th className="border-b border-white/[0.07] px-4 py-3">Token</th>
+                    <th className="border-b border-white/[0.07] px-4 py-3">Type</th>
+                    <th className="border-b border-white/[0.07] px-4 py-3">
                       Original Value
                     </th>
-                    <th className="border-b border-white/[0.06] px-4 py-2.5">Count</th>
-                    <th className="border-b border-white/[0.06] px-4 py-2.5 text-right">
+                    <th className="border-b border-white/[0.07] px-4 py-3">Count</th>
+                    <th className="border-b border-white/[0.07] px-4 py-3 text-right">
                       Action
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.04]">
+                <tbody className="divide-y divide-white/[0.05]">
                   {entries.map((entry) => {
                     const isRevealed = revealedKeys.has(entry.placeholder);
                     const meta = ENTITY_META[entry.type];
                     return (
-                      <tr key={entry.placeholder} className="hover:bg-white/[0.02]">
-                        <td className="px-4 py-2.5 font-semibold text-[var(--color-text-primary)]">
+                      <tr key={entry.placeholder} className="transition-colors hover:bg-white/[0.03]">
+                        <td className="px-4 py-3 font-semibold text-[var(--color-text-primary)]">
                           {entry.placeholder}
                         </td>
-                        <td className={`px-4 py-2.5 ${meta.textClass}`}>
-                          {meta.shortLabel}
+                        <td className="px-4 py-3">
+                          <span className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${meta.chipActiveClass}`}>
+                            {meta.shortLabel}
+                          </span>
                         </td>
-                        <td className="px-4 py-2.5 text-[var(--color-text-secondary)]">
+                        <td className="px-4 py-3 text-[var(--color-text-secondary)]">
                           {isRevealed ? entry.canonicalKey : entry.maskedPreview}
                         </td>
-                        <td className="px-4 py-2.5 text-[var(--color-text-primary)]">
+                        <td className="px-4 py-3 text-[var(--color-text-primary)]">
                           {entry.occurrences}
                         </td>
-                        <td className="px-4 py-2.5 text-right">
+                        <td className="px-4 py-3 text-right">
                           <button
                             type="button"
                             onClick={() => toggleReveal(entry.placeholder)}

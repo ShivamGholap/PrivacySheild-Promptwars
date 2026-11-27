@@ -18,11 +18,13 @@ export function SettingsScreen() {
     <div className="flex flex-col gap-6">
       <div className="glass-panel glass-panel-tint-orange flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
-          <h1 className="display-headline flex items-center gap-2.5 text-2xl sm:text-3xl">
-            <Sliders className="h-5 w-5 text-[var(--glow-orange)]" aria-hidden="true" />
+          <h1 className="display-headline display-headline-gradient flex items-center gap-3 text-2xl sm:text-3xl">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#FF6A2B]/35 bg-[#FF6A2B]/15 shadow-[0_0_20px_rgba(255,106,43,0.22)]">
+              <Sliders className="h-4 w-4 text-[var(--glow-orange)]" aria-hidden="true" />
+            </span>
             <span>Settings &amp; Detection Rules</span>
           </h1>
-          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+          <p className="mt-1.5 text-sm text-[var(--color-text-secondary)]">
             Configure optional validation rules, file size limits, and export
             protections.
           </p>
@@ -53,22 +55,22 @@ export function SettingsScreen() {
               <p className="text-sm font-medium text-[var(--color-text-primary)]">
                 Credit Card: Mandatory Luhn (Mod-10) Checksum
               </p>
-              <p className="text-xs text-[var(--color-text-muted)]">
+              <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
                 Always active to eliminate false positives on random 13–19 digit
                 numbers.
               </p>
             </div>
-            <span className="rounded-full border border-white/[0.08] bg-white/[0.05] px-3 py-1 text-[11px] font-semibold text-[var(--color-status-local)]">
+            <span className="shrink-0 rounded-full border border-[#4ADE80]/30 bg-[#4ADE80]/10 px-3 py-1 text-[11px] font-semibold text-[var(--color-status-local)]">
               ALWAYS ON
             </span>
           </div>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4 py-4">
+          <label className="-mx-2 flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-2 py-4 transition-colors hover:bg-white/[0.025]">
             <div>
               <p className="text-sm font-medium text-[var(--color-text-primary)]">
                 Credit Card: Require Known IIN Issuer Prefix (Optional)
               </p>
-              <p className="text-xs text-[var(--color-text-muted)]">
+              <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
                 Disabled by default. When enabled, Luhn-valid numbers must also
                 match Visa, Mastercard, Amex, Discover, Diners, JCB, or RuPay
                 prefixes.
@@ -83,16 +85,16 @@ export function SettingsScreen() {
                   payload: { requireIssuerPrefix: e.target.checked },
                 })
               }
-              className="h-4 w-4 rounded border-white/20 bg-black accent-orange-500"
+              className="h-4 w-4 shrink-0 rounded border-white/25 bg-black accent-[#FF6A2B]"
             />
           </label>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4 py-4">
+          <label className="-mx-2 flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-2 py-4 transition-colors hover:bg-white/[0.025]">
             <div>
               <p className="text-sm font-medium text-[var(--color-text-primary)]">
                 Strict Phone Mode
               </p>
-              <p className="text-xs text-[var(--color-text-muted)]">
+              <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
                 Requires country prefix, separators, or context keywords to
                 reduce false positives on bare 10-digit order IDs.
               </p>
@@ -106,16 +108,16 @@ export function SettingsScreen() {
                   payload: { strictPhone: e.target.checked },
                 })
               }
-              className="h-4 w-4 rounded border-white/20 bg-black accent-orange-500"
+              className="h-4 w-4 shrink-0 rounded border-white/25 bg-black accent-[#FF6A2B]"
             />
           </label>
 
-          <label className="flex cursor-pointer items-center justify-between gap-4 py-4">
+          <label className="-mx-2 flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-2 py-4 transition-colors hover:bg-white/[0.025]">
             <div>
               <p className="text-sm font-medium text-[var(--color-text-primary)]">
                 CSV Formula Injection Protection
               </p>
-              <p className="text-xs text-[var(--color-text-muted)]">
+              <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
                 Prefixes exported CSV cells starting with =, +, -, or @ with a
                 single quote to guard spreadsheet tools.
               </p>
@@ -129,7 +131,7 @@ export function SettingsScreen() {
                   payload: { csvFormulaProtection: e.target.checked },
                 })
               }
-              className="h-4 w-4 rounded border-white/20 bg-black accent-orange-500"
+              className="h-4 w-4 shrink-0 rounded border-white/25 bg-black accent-[#FF6A2B]"
             />
           </label>
         </div>
@@ -146,7 +148,7 @@ export function SettingsScreen() {
         </h2>
 
         <div className="mt-4 grid gap-6 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors hover:border-white/[0.16]">
             <label
               htmlFor="virtual-threshold-select"
               className="block text-xs font-medium text-[var(--color-text-secondary)]"
@@ -165,7 +167,7 @@ export function SettingsScreen() {
                   payload: { virtualPreviewBytes: Number(e.target.value) },
                 })
               }
-              className="mt-3 w-full rounded-full border border-white/[0.08] bg-black px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:outline-none focus:ring-1 focus:ring-white/25"
+              className="mt-3 w-full rounded-full border border-white/[0.12] bg-[#0B0B10] px-3 py-1.5 text-xs text-[var(--color-text-primary)] transition-colors hover:border-white/25 focus:border-[var(--color-border-glow)] focus:outline-none focus:ring-1 focus:ring-white/25"
             >
               <option value={100 * 1024}>100 KB</option>
               <option value={200 * 1024}>200 KB (Default)</option>
@@ -173,7 +175,7 @@ export function SettingsScreen() {
             </select>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors hover:border-white/[0.16]">
             <label
               htmlFor="warning-threshold-select"
               className="block text-xs font-medium text-[var(--color-text-secondary)]"
@@ -192,7 +194,7 @@ export function SettingsScreen() {
                   payload: { largeFileWarningBytes: Number(e.target.value) },
                 })
               }
-              className="mt-3 w-full rounded-full border border-white/[0.08] bg-black px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:outline-none focus:ring-1 focus:ring-white/25"
+              className="mt-3 w-full rounded-full border border-white/[0.12] bg-[#0B0B10] px-3 py-1.5 text-xs text-[var(--color-text-primary)] transition-colors hover:border-white/25 focus:border-[var(--color-border-glow)] focus:outline-none focus:ring-1 focus:ring-white/25"
             >
               <option value={1 * 1024 * 1024}>1 MB</option>
               <option value={2 * 1024 * 1024}>2 MB (Default)</option>
@@ -200,7 +202,7 @@ export function SettingsScreen() {
             </select>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors hover:border-white/[0.16]">
             <label
               htmlFor="max-file-select"
               className="block text-xs font-medium text-[var(--color-text-secondary)]"
@@ -219,7 +221,7 @@ export function SettingsScreen() {
                   payload: { maxFileSizeBytes: Number(e.target.value) },
                 })
               }
-              className="mt-3 w-full rounded-full border border-white/[0.08] bg-black px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:outline-none focus:ring-1 focus:ring-white/25"
+              className="mt-3 w-full rounded-full border border-white/[0.12] bg-[#0B0B10] px-3 py-1.5 text-xs text-[var(--color-text-primary)] transition-colors hover:border-white/25 focus:border-[var(--color-border-glow)] focus:outline-none focus:ring-1 focus:ring-white/25"
             >
               <option value={5 * 1024 * 1024}>5 MB</option>
               <option value={10 * 1024 * 1024}>10 MB (Default)</option>

@@ -30,11 +30,13 @@ export function AnalyticsScreen() {
       {/* Header Row */}
       <div className="glass-panel glass-panel-tint-orange flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
-          <h1 className="display-headline flex items-center gap-2.5 text-2xl sm:text-3xl">
-            <BarChart3 className="h-5 w-5 text-[var(--glow-orange)]" aria-hidden="true" />
+          <h1 className="display-headline display-headline-gradient flex items-center gap-3 text-2xl sm:text-3xl">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#FF6A2B]/35 bg-[#FF6A2B]/15 shadow-[0_0_20px_rgba(255,106,43,0.22)]">
+              <BarChart3 className="h-4 w-4 text-[var(--glow-orange)]" aria-hidden="true" />
+            </span>
             <span>Audit &amp; Telemetry</span>
           </h1>
-          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+          <p className="mt-1.5 text-sm text-[var(--color-text-secondary)]">
             Dynamic detection counts, checksum rejection funnel, and volatile
             session audit history.
           </p>
@@ -54,7 +56,7 @@ export function AnalyticsScreen() {
             type="button"
             disabled={auditHistory.length === 0}
             onClick={() => dispatch({ type: 'CLEAR_AUDIT_HISTORY' })}
-            className="btn-pill-ghost inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-rose-300 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-pill-ghost inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-rose-300 hover:border-rose-400/30 hover:bg-rose-500/10 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Clear History</span>
@@ -166,31 +168,31 @@ export function AnalyticsScreen() {
               <Activity className="h-4 w-4 text-[var(--glow-indigo)]" aria-hidden="true" />
               <span>Execution Telemetry</span>
             </h2>
-            <div className="mt-5 grid grid-cols-3 gap-6">
-              <div>
+            <div className="mt-5 grid grid-cols-3 gap-4">
+              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5">
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="stat-leader-line" aria-hidden="true" />
+                  <span className="stat-leader-line bg-[var(--glow-orange)]" aria-hidden="true" />
                   <p className="text-[11px] text-[var(--color-text-muted)]">Scan</p>
                 </div>
-                <p className="stat-value-light font-mono text-2xl sm:text-3xl">
+                <p className="stat-value-light font-mono text-xl sm:text-2xl">
                   {scan ? `${scan.durationMs} ms` : '—'}
                 </p>
               </div>
-              <div>
+              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5">
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="stat-leader-line" aria-hidden="true" />
+                  <span className="stat-leader-line bg-[var(--glow-indigo)]" aria-hidden="true" />
                   <p className="text-[11px] text-[var(--color-text-muted)]">Redact</p>
                 </div>
-                <p className="stat-value-light font-mono text-2xl sm:text-3xl">
+                <p className="stat-value-light font-mono text-xl sm:text-2xl">
                   {redaction ? `${redaction.durationMs} ms` : '—'}
                 </p>
               </div>
-              <div>
+              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5">
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="stat-leader-line" aria-hidden="true" />
+                  <span className="stat-leader-line bg-[var(--glow-violet)]" aria-hidden="true" />
                   <p className="text-[11px] text-[var(--color-text-muted)]">Segments</p>
                 </div>
-                <p className="stat-value-light font-mono text-2xl sm:text-3xl">
+                <p className="stat-value-light font-mono text-xl sm:text-2xl">
                   {scan ? scan.segmentCount : 0}
                 </p>
               </div>
@@ -218,43 +220,45 @@ export function AnalyticsScreen() {
             No scans recorded in this session yet.
           </p>
         ) : (
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-white/[0.06]">
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-white/[0.08] bg-black/25">
             <table className="w-full border-collapse text-left font-mono text-xs">
-              <thead className="bg-white/[0.02] text-[var(--color-text-secondary)]">
+              <thead className="bg-white/[0.03] text-[var(--color-text-secondary)]">
                 <tr>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Time</th>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Source</th>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Format</th>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Detected</th>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Redacted</th>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Retained</th>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Rejected</th>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Mode</th>
-                  <th className="border-b border-white/[0.06] px-4 py-2.5">Latency</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Time</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Source</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Format</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Detected</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Redacted</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Retained</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Rejected</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Mode</th>
+                  <th className="border-b border-white/[0.07] px-4 py-3">Latency</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-white/[0.05]">
                 {auditHistory.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-white/[0.02]">
-                    <td className="px-4 py-2.5 text-[var(--color-text-muted)]">{entry.timestamp}</td>
-                    <td className="px-4 py-2.5 text-[var(--color-text-primary)]">{entry.sourceLabel}</td>
-                    <td className="px-4 py-2.5 uppercase text-[var(--color-text-secondary)]">
-                      {entry.kind}
+                  <tr key={entry.id} className="transition-colors hover:bg-white/[0.03]">
+                    <td className="px-4 py-3 text-[var(--color-text-muted)]">{entry.timestamp}</td>
+                    <td className="px-4 py-3 text-[var(--color-text-primary)]">{entry.sourceLabel}</td>
+                    <td className="px-4 py-3 uppercase text-[var(--color-text-secondary)]">
+                      <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[10px]">
+                        {entry.kind}
+                      </span>
                     </td>
-                    <td className="px-4 py-2.5 font-semibold text-[var(--color-status-local)]">
+                    <td className="px-4 py-3 font-semibold text-[var(--color-status-local)]">
                       {entry.totalEntities}
                     </td>
-                    <td className="px-4 py-2.5 text-[var(--color-text-primary)]">
+                    <td className="px-4 py-3 text-[var(--color-text-primary)]">
                       {entry.redactedCount}
                     </td>
-                    <td className="px-4 py-2.5 text-[var(--color-text-secondary)]">
+                    <td className="px-4 py-3 text-[var(--color-text-secondary)]">
                       {entry.retainedCount}
                     </td>
-                    <td className="px-4 py-2.5 text-[var(--glow-peach)]">
+                    <td className="px-4 py-3 text-[var(--glow-peach)]">
                       {entry.rejectedCount}
                     </td>
-                    <td className="px-4 py-2.5 text-[var(--color-text-secondary)]">{entry.mode}</td>
-                    <td className="px-4 py-2.5 text-[var(--color-text-secondary)]">
+                    <td className="px-4 py-3 text-[var(--color-text-secondary)]">{entry.mode}</td>
+                    <td className="px-4 py-3 text-[var(--color-text-secondary)]">
                       {entry.durationMs} ms
                     </td>
                   </tr>

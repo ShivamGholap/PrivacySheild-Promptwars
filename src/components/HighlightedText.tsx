@@ -55,13 +55,13 @@ export function HighlightedText({
         title={span.tooltip ?? meta.label}
         onMouseEnter={() => onHoverEntity(span.entityId)}
         onMouseLeave={() => onHoverEntity(null)}
-        className={`inline rounded px-1 py-0.5 font-mono text-xs transition-all ${
+        className={`inline rounded-md px-1.5 py-0.5 font-mono text-xs transition-all ${
           span.kept
             ? 'border border-dashed border-white/30 bg-white/5 text-[var(--color-text-secondary)]'
             : variant === 'original'
               ? `${meta.bgClass} ${meta.textClass} ${meta.borderClass}`
               : `border border-dashed border-white/25 ${meta.bgClass} ${meta.textClass}`
-        } ${isHighlighted ? 'ring-2 ring-[var(--glow-peach)]' : ''}`}
+        } ${isHighlighted ? 'ring-2 ring-[var(--glow-peach)] shadow-[0_0_12px_rgba(255,179,138,0.28)]' : ''}`}
       >
         {slice}
       </mark>

@@ -31,35 +31,36 @@ export function DashboardHero() {
     return (
       <section
         aria-labelledby="dashboard-hero-heading"
-        className="glass-panel glass-panel-tint-orange flex flex-wrap items-center justify-between gap-4 px-5 py-3.5"
+        className="glass-panel glass-panel-tint-orange flex flex-wrap items-center justify-between gap-4 px-5 py-4"
       >
         <div className="flex flex-wrap items-center gap-4">
           <h1
             id="dashboard-hero-heading"
-            className="display-headline text-lg sm:text-xl"
+            className="display-headline display-headline-gradient text-lg sm:text-xl"
           >
             Sanitize Sensitive PII in Real-Time
           </h1>
-          <div className="hidden items-center gap-4 border-l border-white/[0.08] pl-4 text-xs text-[var(--color-text-secondary)] md:flex">
-            <span>
+          <div className="hidden items-center gap-3 border-l border-white/[0.08] pl-4 text-xs text-[var(--color-text-secondary)] md:flex">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5">
               PII Detected:{' '}
-              <strong className="font-medium text-[var(--color-text-primary)]">
+              <strong className="font-semibold text-[var(--color-text-primary)]">
                 {scan ? scan.counts.total : 0}
               </strong>
             </span>
-            <span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5">
               Decoys Rejected:{' '}
-              <strong className="font-medium text-[var(--color-text-primary)]">
+              <strong className="font-semibold text-[var(--color-text-primary)]">
                 {scan ? scan.rejected.total : 0}
               </strong>
             </span>
-            <span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5">
               Latency:{' '}
-              <strong className="font-medium text-[var(--color-text-primary)]">
+              <strong className="font-mono font-semibold text-[var(--color-text-primary)]">
                 {scan ? `${scan.durationMs} ms` : '—'}
               </strong>
             </span>
-            <span className="text-[var(--color-status-local)]">
+            <span className="inline-flex items-center gap-1.5 text-[var(--color-status-local)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-status-local)]" aria-hidden="true" />
               Network egress: none by design
             </span>
           </div>
@@ -90,27 +91,27 @@ export function DashboardHero() {
   return (
     <section
       aria-labelledby="dashboard-hero-heading"
-      className="py-4 sm:py-8"
+      className="py-5 sm:py-9"
     >
       <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.04] px-3.5 py-1 text-[11px] font-medium uppercase tracking-wider text-[var(--glow-peach)]">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--glow-peach)] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[var(--glow-orange)]" aria-hidden="true" />
             <span>Local Browser Sanitization · 6 PII Classes</span>
           </div>
           <h1
             id="dashboard-hero-heading"
-            className="display-headline mt-5 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl"
+            className="display-headline display-headline-gradient mt-6 max-w-3xl text-[2.75rem] leading-[0.98] sm:text-6xl lg:text-[4.5rem]"
           >
             Sanitize Sensitive PII in Real-Time
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
             Paste raw logs, support tickets, or upload a CSV dataset. Everything
             stays inside your browser—zero uploads, zero persistence.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 lg:pb-1">
           <button
             type="button"
             onClick={() => loadSample('text')}
@@ -130,64 +131,63 @@ export function DashboardHero() {
         </div>
       </div>
 
-      {/* Floating Open Stats (No boxed KPI cards) */}
-      <div className="mt-10 grid grid-cols-2 gap-8 border-t border-white/[0.06] pt-8 sm:grid-cols-4">
-        <div>
-          <div className="mb-3 flex items-center gap-2">
-            <span className="stat-leader-line" aria-hidden="true" />
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div className="glass-stat glass-stat-accent-orange flex flex-col justify-between px-4 py-4 sm:px-5 sm:py-5">
+          <div className="relative mb-3 flex items-center gap-2">
+            <span className="stat-leader-line bg-[var(--glow-orange)]" aria-hidden="true" />
             <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
               PII Detected
             </p>
           </div>
-          <p className="stat-value-light text-4xl sm:text-5xl">
+          <p className="stat-value-light relative text-4xl font-medium sm:text-5xl">
             {scan ? scan.counts.total : 0}
           </p>
-          <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+          <p className="relative mt-2 text-xs text-[var(--color-text-muted)]">
             {scan ? 'Across 6 entity classes' : 'Awaiting input'}
           </p>
         </div>
 
-        <div>
-          <div className="mb-3 flex items-center gap-2">
-            <span className="stat-leader-line" aria-hidden="true" />
+        <div className="glass-stat glass-stat-accent-indigo flex flex-col justify-between px-4 py-4 sm:px-5 sm:py-5">
+          <div className="relative mb-3 flex items-center gap-2">
+            <span className="stat-leader-line bg-[var(--glow-indigo)]" aria-hidden="true" />
             <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
               Decoys Rejected
             </p>
           </div>
-          <p className="stat-value-light text-4xl sm:text-5xl">
+          <p className="stat-value-light relative text-4xl font-medium sm:text-5xl">
             {scan ? scan.rejected.total : 0}
           </p>
-          <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+          <p className="relative mt-2 text-xs text-[var(--color-text-muted)]">
             {scan ? 'Filtered false positives' : 'Checksum rules idle'}
           </p>
         </div>
 
-        <div>
-          <div className="mb-3 flex items-center gap-2">
-            <span className="stat-leader-line" aria-hidden="true" />
+        <div className="glass-stat glass-stat-accent-violet flex flex-col justify-between px-4 py-4 sm:px-5 sm:py-5">
+          <div className="relative mb-3 flex items-center gap-2">
+            <span className="stat-leader-line bg-[var(--glow-violet)]" aria-hidden="true" />
             <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
               Scan Latency
             </p>
           </div>
-          <p className="stat-value-light text-4xl sm:text-5xl">
+          <p className="stat-value-light relative text-4xl font-medium sm:text-5xl">
             {scan ? `${scan.durationMs} ms` : '—'}
           </p>
-          <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+          <p className="relative mt-2 text-xs text-[var(--color-text-muted)]">
             {scan ? 'Mock service timing' : 'No scan executed'}
           </p>
         </div>
 
-        <div>
-          <div className="mb-3 flex items-center gap-2">
-            <span className="stat-leader-line" aria-hidden="true" />
+        <div className="glass-stat glass-stat-accent-emerald flex flex-col justify-between px-4 py-4 sm:px-5 sm:py-5">
+          <div className="relative mb-3 flex items-center gap-2">
+            <span className="stat-leader-line bg-[var(--color-status-local)]" aria-hidden="true" />
             <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
               Network Egress
             </p>
           </div>
-          <p className="stat-value-light text-2xl text-[var(--color-status-local)] sm:text-3xl">
+          <p className="stat-value-light relative text-xl font-medium leading-tight text-[var(--color-status-local)] sm:text-2xl">
             None by design
           </p>
-          <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+          <p className="relative mt-2 text-xs text-[var(--color-text-muted)]">
             Zero outbound calls by architecture
           </p>
         </div>

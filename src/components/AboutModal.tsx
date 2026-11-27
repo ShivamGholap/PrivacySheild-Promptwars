@@ -32,15 +32,17 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="about-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
     >
-      <div className="ps-glass-panel w-full max-w-xl rounded-2xl p-6 shadow-2xl">
+      <div className="ps-glass-panel w-full max-w-xl p-6">
         <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-2.5 text-emerald-400">
-            <Lock className="h-5 w-5" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 text-[var(--color-status-local)]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#4ADE80]/30 bg-[#4ADE80]/10">
+              <Lock className="h-4 w-4" aria-hidden="true" />
+            </div>
             <h2
               id="about-modal-title"
-              className="text-lg font-semibold text-[#F8FAFC]"
+              className="text-lg font-semibold tracking-tight text-[var(--color-text-primary)]"
             >
               Local Processing &amp; Privacy Verification
             </h2>
@@ -50,26 +52,26 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-[#94A3B8] hover:bg-white/10 hover:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-white/30"
+            className="rounded-full p-1.5 text-[var(--color-text-secondary)] transition-colors hover:bg-white/10 hover:text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-white/30"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+        <p className="mt-3.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">
           All text and file processing happens strictly inside your browser. No
           document content, detected PII, or pseudonym mappings are stored
           persistently or transmitted to any server.
         </p>
 
-        <div className="mt-4 rounded-xl border border-white/10 bg-[#0B1120] p-4 text-xs text-[#94A3B8]">
-          <p className="flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
-            <Terminal className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+        <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 text-xs text-[var(--color-text-secondary)]">
+          <p className="flex items-center gap-1.5 font-semibold text-[var(--color-text-primary)]">
+            <Terminal className="h-3.5 w-3.5 text-[var(--color-status-local)]" aria-hidden="true" />
             How to verify independently:
           </p>
           <ol className="mt-2 list-inside list-decimal space-y-1.5">
             <li>
-              Open browser DevTools (<kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[#F8FAFC]">F12</kbd>) and switch to the <strong>Network</strong> tab.
+              Open browser DevTools (<kbd className="rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 font-mono text-[var(--color-text-primary)]">F12</kbd>) and switch to the <strong>Network</strong> tab.
             </li>
             <li>
               Enable <strong>Offline</strong> mode or clear the network log.
@@ -80,9 +82,9 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
           </ol>
         </div>
 
-        <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
-          <p className="flex items-center gap-1.5 font-semibold text-amber-100">
-            <ShieldAlert className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+        <div className="mt-4 rounded-2xl border border-[#FF6A2B]/30 bg-[#FF6A2B]/10 p-4 text-xs text-[var(--glow-peach)]">
+          <p className="flex items-center gap-1.5 font-semibold text-[var(--color-text-primary)]">
+            <ShieldAlert className="h-3.5 w-3.5 text-[var(--glow-orange)]" aria-hidden="true" />
             Detection Scope &amp; Limitations
           </p>
           <p className="mt-1.5 leading-relaxed">
@@ -99,7 +101,7 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2 text-sm font-semibold text-slate-950 transition-all hover:from-orange-400 hover:to-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            className="btn-pill-primary px-6 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-white/30"
           >
             Close
           </button>
